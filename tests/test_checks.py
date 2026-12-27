@@ -72,7 +72,7 @@ class Policy(unittest.TestCase):
                 p.parent.mkdir(exist_ok=True, parents=True)
                 shutil.copyfile(g.ROOT/name, p)
             g.verify(Path(d))
-            (Path(d)/"dist").mkdir()
+            (Path(d)/"dist").mkdir(exist_ok=True)
             extra = Path(d)/"dist/sample.list"
             extra.touch()
             self.assertRaises(ValueError, g.verify, Path(d))
@@ -80,10 +80,45 @@ class Policy(unittest.TestCase):
             (Path(d)/"README.md").write_text("[General]\n")
             self.assertRaises(ValueError, g.verify, Path(d))
 
-    def test_no_active_rows(self):
+    def test_unauthorized_drift(self):
         from unittest.mock import patch
         with patch.object(g, "review", return_value=["a.example.org"]):
             self.assertRaises(ValueError, g.verify)
+
+
+    def test_release_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for name in g.PUBLIC:
+                p = root/name
+                p.parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(g.ROOT/name, p)
+            output = root/g.OUTPUT
+            original = output.read_bytes()
+            for value in (b"", b".example.net\n", original + b"example.org\n",
+                          original.upper(), original.replace(b"\n", b"\r\n")):
+                output.write_bytes(value)
+                self.assertRaises(ValueError, g.verify, root)
+            output.write_bytes(original)
+            (root/g.MANIFEST).write_bytes(b"{}")
+            self.assertRaises(ValueError, g.verify, root)
+
+    def test_empty_review(self):
+        from unittest.mock import patch
+        with patch.object(g, "review", return_value=[]):
+            self.assertRaises(ValueError, g.verify)
+
+    def test_watch_passes_reviewed_hosts(self):
+        from unittest.mock import patch
+        with patch.object(m, "fetch", return_value=b"example.org"), \
+             patch.object(m, "inspect", return_value={"conflicts": 1}) as inspect, \
+             patch.object(m, "verify", return_value=["example.org"]), \
+             patch.object(sys, "argv", ["monitor.py", "daily"]), \
+             patch.dict(m.os.environ, {"GITHUB_STEP_SUMMARY": ""}):
+            self.assertEqual(m.main(), 1)
+            self.assertEqual(inspect.call_count, 32)
+            for call in inspect.call_args_list:
+                self.assertEqual(call.args[3], ["example.org"])
 
 
 class Watch(unittest.TestCase):

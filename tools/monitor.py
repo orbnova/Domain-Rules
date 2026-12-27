@@ -144,14 +144,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("task", choices=["offline", "daily", "weekly"])
     mode = p.parse_args().task
-    verify()
+    hosts = verify()
     sources = registry()
     lock = locks(sources)
     if mode == "offline":
         print("Offline registry checks passed", len(sources))
         return
-    # The bootstrap phase allows no live collection of user-supplied hosts.
-    hosts = []
     jobs = sorted(k for k, s in sources.items() if mode == "weekly" or s["role"] == "protect")
 
     def check(k):
@@ -166,7 +164,7 @@ def main():
         results = dict(zip(jobs, pool.map(check, jobs)))
     bad = [k for k, r in results.items() if r.get("error") or r.get("conflicts")]
     changed = [k for k, r in results.items() if r.get("changed")]
-    lines = ["## Upstream review", "No active hosts. No publication. Counts relative to reviewed snapshots.",
+    lines = ["## Upstream review", f"Checked {len(hosts)} exact records. Read only.",
              f"Sources {len(jobs)} / changed {len(changed)} / incomplete or conflicts {len(bad)}",
              "Source | State | Added hints | Removed hints | Non-host conditions",
              "---|---|---:|---:|---:"]

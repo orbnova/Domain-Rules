@@ -1,6 +1,8 @@
 """Read-only policy checks. No publish command, no automatic grants."""
 from __future__ import annotations
 import csv
+import hashlib
+import json
 import datetime as dt
 import re
 from pathlib import Path
@@ -12,7 +14,9 @@ LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 RISK = re.compile(r"(^|[.-])(dns|doh|dot|stun|turn|httpdns|udns|telemetry|tracker|proxy)[0-9]*([.-]|$)")
 HISTORY = "sources/registry.json"
 IDS = "sources/hints.lock"
-PUBLIC = {".gitignore", "README.md", "CHANGELOG.md", "policy/hosts.csv",
+OUTPUT = "dist/CN-Exact.list"
+MANIFEST = "dist/manifest.json"
+PUBLIC = {OUTPUT, MANIFEST, ".gitignore", "README.md", "CHANGELOG.md", "policy/hosts.csv",
           "policy/exclusions.csv", HISTORY, IDS, "tools/guard.py", "tools/monitor.py",
           "tests/test_checks.py", ".github/workflows/guard.yml", ".github/workflows/watch.yml"}
 
@@ -126,8 +130,18 @@ def verify(root=ROOT):
             {"openai.com", "snssdk.com", "myqcloud.com", "facebook.com"} <= excluded,
             "exclusion coverage missing")
     hosts = review(records(root/"policy/hosts.csv", HEADER), excluded, dt.date.today())
-    require(not hosts, "maintenance phase: approvals and publishing disabled")
-    print("Framework only. Zero active entries. No published lists.")
+    require(hosts, "empty release")
+    payload = preview(hosts)
+    require((root/OUTPUT).read_bytes() == payload, "release drift")
+    require((root/MANIFEST).read_bytes() == manifest(payload), "manifest drift")
+    print("Exact records verified", len(hosts))
+    return hosts
+
+
+def manifest(payload):
+    metadata = {"format": "DOMAIN-SET", "extended": False, "match": "exact",
+                "count": len(payload.splitlines()), "sha256": hashlib.sha256(payload).hexdigest()}
+    return (json.dumps(metadata, sort_keys=True, indent=2) + "\n").encode("ascii")
 
 
 if __name__ == "__main__":
