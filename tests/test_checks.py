@@ -87,6 +87,14 @@ class Policy(unittest.TestCase):
 
 
 class Watch(unittest.TestCase):
+    def test_temporary_error(self):
+        from unittest.mock import patch
+        with patch.object(m, "fetch_once", side_effect=[TimeoutError(), b"data"]), patch.object(m.time, "sleep"):
+            self.assertEqual(m.fetch({}), b"data")
+        with patch.object(m, "fetch_once", side_effect=ValueError()) as once:
+            self.assertRaises(ValueError, m.fetch, {})
+            once.assert_called_once()
+
     def test_metadata(self):
         s = m.registry()
         self.assertEqual(len(m.locks(s)), 15)

@@ -9,6 +9,8 @@ import os
 import re
 import sys
 import urllib.request
+import urllib.error
+import time
 from urllib.parse import urlsplit
 from guard import ROOT, HISTORY, IDS, require, suffix_blocked, verify
 
@@ -39,6 +41,19 @@ def registry():
 
 
 def fetch(s):
+    for attempt in range(3):
+        try:
+            return fetch_once(s)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {500, 502, 503, 504} or attempt == 2:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
+
+
+def fetch_once(s):
     req = urllib.request.Request(s["url"], headers={"User-Agent": "Domain-Rules-monitor/1"})
     with urllib.request.build_opener(NoRedirect).open(req, timeout=20) as r:
         require(r.status == 200 and r.headers.get_content_type() not in
