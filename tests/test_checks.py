@@ -65,7 +65,7 @@ class Policy(unittest.TestCase):
                 f.write_bytes(b)
                 self.assertRaises(ValueError, g.records, f, "a,b")
 
-    def test_no_publication(self):
+    def test_reject_unknown_output(self):
         with tempfile.TemporaryDirectory() as d:
             for name in g.PUBLIC:
                 p = Path(d)/name
@@ -115,7 +115,8 @@ class Policy(unittest.TestCase):
              patch.object(m, "verify", return_value=["example.org"]), \
              patch.object(sys, "argv", ["monitor.py", "daily"]), \
              patch.dict(m.os.environ, {"GITHUB_STEP_SUMMARY": ""}):
-            self.assertEqual(m.main(), 1)
+            with patch("builtins.print"):
+                self.assertEqual(m.main(), 1)
             self.assertEqual(inspect.call_count, 32)
             for call in inspect.call_args_list:
                 self.assertEqual(call.args[3], ["example.org"])
