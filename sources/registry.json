@@ -1,0 +1,425 @@
+{
+  "115": {
+    "baseline": 10,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "cbd6547bb076a5d5485ae28ca9c93ce3a4a4ed91cee922e8e3ae03777c441e5f",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/115/115.list"
+  },
+  "ads": {
+    "baseline": 113042,
+    "family": "anti-AD",
+    "format": "domainset",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "c764cb0984894d531165bc108599c705de2df9957a169c0127671ac03d88e3bf",
+    "url": "https://cdn.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-domains.txt"
+  },
+  "ai": {
+    "baseline": 61,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "0a9e0ca7dba5142ca9027a18b4f8dcada585605d218196bd28d7ac895a9f83a8",
+    "url": "https://ruleset.skk.moe/List/non_ip/ai.conf"
+  },
+  "apple_intelligence": {
+    "baseline": 5,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "f154b0909bb142758839d02ef916c263200ff76dd88bc5d45751d6585d934eb9",
+    "url": "https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf"
+  },
+  "apple_services": {
+    "baseline": 25,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "1762d571b77f8a9024a7b9111141ee30bdbcb9407e50a064d32f1a0f15904995",
+    "url": "https://ruleset.skk.moe/List/non_ip/apple_services.conf"
+  },
+  "appletv": {
+    "baseline": 10,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "1078a83e65a4d65cf754e267c369f667fe4b30937747232f809aa03223148bbd",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AppleTV/AppleTV.list"
+  },
+  "bilibili": {
+    "baseline": 133,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "8537129301d5e4040d9f2b2255217458a16c96eef850ec22367352c512bc3988",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/BiliBili/BiliBili.list"
+  },
+  "cdn": {
+    "baseline": 85,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "faa6940497c73a0a3b24ea794f717ac25f7c8e9e13469bf830541fa3e31522e0",
+    "url": "https://ruleset.skk.moe/List/non_ip/cdn.conf"
+  },
+  "cdn-domains": {
+    "baseline": 4707,
+    "family": "Sukka",
+    "format": "domainset",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "bb30122212d7c91dcd8c562c38005b747692c2beb4606d7d71b25601bbcc47a3",
+    "url": "https://ruleset.skk.moe/List/domainset/cdn.conf"
+  },
+  "chinadns": {
+    "baseline": 4,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "bad645310af23d3266ff63913dae9e54f0295fa0b295c516b5ff388e902b9d2f",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ChinaDNS/ChinaDNS.list"
+  },
+  "chinamobile": {
+    "baseline": 38,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "8aa8078a08299feee81b6927c4f0ac82b91df9c1ed96012dc5c1e78fa324c8fb",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ChinaMobile/ChinaMobile.list"
+  },
+  "chinatelecom": {
+    "baseline": 83,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "b804b6a6b87a3b0ab250445b205a735a394acd6e0d9c6c4c77fd21ebac854027",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ChinaTelecom/ChinaTelecom.list"
+  },
+  "chinaunicom": {
+    "baseline": 34,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "ece90d6c9bbd29377e65a7aa1301e47c77b62f2fe9ba0955c938faf2976768dd",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/ChinaUnicom/ChinaUnicom.list"
+  },
+  "didi": {
+    "baseline": 25,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "9d5739b3946601d1251388dcbbaa0cf52795d0f19b37d11f2fed4db11ee89e74",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/DiDi/DiDi.list"
+  },
+  "disney": {
+    "baseline": 175,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "d0cfd6aee89d9d3075aef9dfadd98a2a3c6a2dba487f5091c801d1bcd70e9884",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Disney/Disney.list"
+  },
+  "domestic": {
+    "baseline": 883,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "5378afd4b5d79a0d388d6aa33ee3dc7611000bf8fa124ae7918d0ba68a5c064d",
+    "url": "https://ruleset.skk.moe/List/non_ip/domestic.conf"
+  },
+  "douyin": {
+    "baseline": 13,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "020e742fe4a7084268af6aa52c4153bf5bfd54c4d7a17466f42cd3461609e32a",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/DouYin/DouYin.list"
+  },
+  "download": {
+    "baseline": 10,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "0dfb995b8f74970e405cf470035cf794f4c9d8bfd540a2652698a1b6aa8bf8d3",
+    "url": "https://ruleset.skk.moe/List/non_ip/download.conf"
+  },
+  "download-domains": {
+    "baseline": 1970,
+    "family": "Sukka",
+    "format": "domainset",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "a3fe3e873cf81d89f3c711339963cd8766012c9e8d8ad80ef63175a7b6d71bdc",
+    "url": "https://ruleset.skk.moe/List/domainset/download.conf"
+  },
+  "facebook": {
+    "baseline": 570,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "747563c96825bbd5f868be955543b0ca1979064e7b094f8aab08aafbce577c36",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Facebook/Facebook.list"
+  },
+  "gaode": {
+    "baseline": 9,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "f313209d1ffeb36ceaa1713ff4c0b67d219542b157128f9dfa261a979b32e152",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/GaoDe/GaoDe.list"
+  },
+  "global": {
+    "baseline": 1278,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "8dc7d11d7ef2bc1e600001be99aa15bf95bf4752362a9ffcfd7c32a7df13626c",
+    "url": "https://ruleset.skk.moe/List/non_ip/global.conf"
+  },
+  "googlesearch": {
+    "baseline": 1,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "c35c6a5350ca6b2c1fb15147cc92c23739592dea9715125f767ed9b507878ade",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/GoogleSearch/GoogleSearch.list"
+  },
+  "instagram": {
+    "baseline": 4,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "65f28f9253b0dbb2a81485c788537896a0817766685e7bd91b2f90ec7aa19548",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Instagram/Instagram.list"
+  },
+  "meituan": {
+    "baseline": 7,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "5c621dd07aa573761eb712c220631047a3c284297dc8d1830dfa62dab7b2d7ca",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/MeiTuan/MeiTuan.list"
+  },
+  "microsoft": {
+    "baseline": 83,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "0d14babbd7a6e393b7ea3ff93a191129ab90f4cec3455d10c72db3108a79db65",
+    "url": "https://ruleset.skk.moe/List/non_ip/microsoft.conf"
+  },
+  "netflix": {
+    "baseline": 1158,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "aa03f015949e8f6f981d90a7d8b1acf7e88472ee48601632bd964b0bb740f8aa",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Netflix/Netflix.list"
+  },
+  "onedrive": {
+    "baseline": 18,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "c13255b88e542f92ce26a8cca4367adcea81f9f04e00a41d03dc4869caa070ea",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OneDrive/OneDrive.list"
+  },
+  "paypal": {
+    "baseline": 248,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "4ffb6f94d2f1eff835c24b533c3d1d6e0c5a4cfbc32740fa9c32315ae218fd18",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PayPal/PayPal.list"
+  },
+  "pikpak": {
+    "baseline": 7,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "4dd4d257fd99d14189bcd33e2aa771e009522b646266607d1ed367f706d72d7b",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/PikPak/PikPak.list"
+  },
+  "pinduoduo": {
+    "baseline": 3,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "fcddc414628d2a336b6ef3394eae6d17d6588ad0043ce60486b2c31be57291d0",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Pinduoduo/Pinduoduo.list"
+  },
+  "psl": {
+    "baseline": 10637,
+    "family": "Mozilla",
+    "format": "psl",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "1e517643606d13f3eff2f0b10e76e2617a257784f0737cd1e75e11134b6b52c7",
+    "url": "https://publicsuffix.org/list/public_suffix_list.dat"
+  },
+  "reject": {
+    "baseline": 377,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "e35d7d685c4bdf41d92fbe798fa5c61b4658b69438dc69f689c716b94951c1b5",
+    "url": "https://ruleset.skk.moe/List/non_ip/reject.conf"
+  },
+  "reject-drop": {
+    "baseline": 31,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "f5444d929f077e69fa2669e8778d899c173d737cdb55cb26f95f48803bc5fb54",
+    "url": "https://ruleset.skk.moe/List/non_ip/reject-drop.conf"
+  },
+  "reject-no-drop": {
+    "baseline": 51,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "50011577451a8ea2418dec9a83a43f6d3447e2fbc9960c3d2c20c3ae5e407725",
+    "url": "https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf"
+  },
+  "sfexpress": {
+    "baseline": 20,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "b89240955be84b66478c443d06b7a17148cdb94196881eda8e1c3eb580d81a46",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/SFExpress/SFExpress.list"
+  },
+  "speedtest-domains": {
+    "baseline": 3621,
+    "family": "Sukka",
+    "format": "domainset",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "3506640d196de5d487e991fc768d95d16ec43804d9da362da4abad9d18ed8a1f",
+    "url": "https://ruleset.skk.moe/List/domainset/speedtest.conf"
+  },
+  "stream": {
+    "baseline": 338,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "9d5c72f4a2a6530962fe092d5c978c8c0a94c6deef6cc48b922b986fc793e092",
+    "url": "https://ruleset.skk.moe/List/non_ip/stream.conf"
+  },
+  "stream_biliintl": {
+    "baseline": 7,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "a1a01421c7a697b9bc545d058171139daadfa58554d86c164f97fa5f1a92e34c",
+    "url": "https://ruleset.skk.moe/List/non_ip/stream_biliintl.conf"
+  },
+  "telegram": {
+    "baseline": 14,
+    "family": "Sukka",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "eed101296c0c10c7d7644e9cbb9966eccd3559174d736c1cfcb2f8f719eddea7",
+    "url": "https://ruleset.skk.moe/List/non_ip/telegram.conf"
+  },
+  "threads": {
+    "baseline": 1,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "e9b86a51952a33ee50ad3b31dc98bcb09699bbeb4d21371762b1124cb0091e86",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Threads/Threads.list"
+  },
+  "tiktok": {
+    "baseline": 36,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "e61af08425f87c1bc81216364c0f8fffbfc0a9924aab89f133151f1ea56de6c2",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TikTok/TikTok.list"
+  },
+  "twitter": {
+    "baseline": 33,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "64c836f2431ca0d4728cc545bb74280ee50c886e346040012e6cdd2f3eee3f97",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Twitter/Twitter.list"
+  },
+  "unionpay": {
+    "baseline": 16,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "cf603ac5ee90f5869a4a119cec8b90eab865c6388858be4d97d196bff9a38187",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/UnionPay/UnionPay.list"
+  },
+  "wechat": {
+    "baseline": 332,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "01e55617280a7b03db13397fcd2fe4bb3be559f728145fb1fbb054036d75d0bc",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/WeChat/WeChat.list"
+  },
+  "xiaohongshu": {
+    "baseline": 4,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "hint",
+    "sha256": "9fb20e80dc0962cfdf410ffbd72d6bf2a6a0ac0d930951880f98164ff229e8ff",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/XiaoHongShu/XiaoHongShu.list"
+  },
+  "youtube": {
+    "baseline": 190,
+    "family": "blackmatrix7",
+    "format": "surge",
+    "reuse": "observe_only",
+    "role": "protect",
+    "sha256": "42274e143447066e26e1ebbf21ae03ce6efb40827f41e2775a84fb16d390713d",
+    "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/YouTube/YouTube.list"
+  }
+}

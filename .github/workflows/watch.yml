@@ -1,0 +1,33 @@
+name: Read-only upstream review
+on:
+  schedule:
+    - cron: '17 23 * * *'
+    - cron: '17 2 * * 6'
+  workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        required: true
+        default: weekly
+        options: [daily, weekly]
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check reviewed sources
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          case "$SCHEDULE" in
+            "17 23 * * *") SCOPE=daily ;;
+            "17 2 * * 6") SCOPE=weekly ;;
+          esac
+          python3 -B tools/monitor.py "$SCOPE"

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.env*
+private/
+*.conf
+*.log
+*.pem
+*.key
