@@ -129,7 +129,7 @@ def verify(root=ROOT):
     require(len(excluded) == len(exclusions) and
             {"openai.com", "snssdk.com", "myqcloud.com", "facebook.com"} <= excluded,
             "exclusion coverage missing")
-    hosts = review(records(root/"policy/hosts.csv", HEADER), excluded, dt.date.today())
+    hosts = review(records(root/"policy/hosts.csv", HEADER), excluded, dt.datetime.now(dt.timezone.utc).date())
     require(hosts, "empty release")
     payload = preview(hosts)
     require((root/OUTPUT).read_bytes() == payload, "release drift")

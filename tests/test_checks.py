@@ -45,6 +45,13 @@ class Policy(unittest.TestCase):
         self.row[5], self.row[11] = "checked", "2026-02-01"
         self.assertRaises(ValueError, g.review, [self.row], set(), self.today)
 
+    def test_preserve_separate_destinations(self):
+        excluded = {s for s, _ in g.records(g.ROOT / "policy/exclusions.csv", "suffix,reason")}
+        for h in ("api.minimax.io", "api.qoder.com", "pikpakdrive.com", "www.bilibili.tv",
+                  "api.biliintl.com", "www.meta.com", "sub.workers.dev", "cdn.whatsapp.com",
+                  "www.youtube.com", "api.anthropic.com", "p.bstarstatic.com"):
+            self.assertRaises(ValueError, g.check_host, h, excluded)
+
     def test_build(self):
         hosts = ["a.example.org", "b.example.org"]
         self.assertEqual(g.preview(hosts), b"a.example.org\nb.example.org\n")
